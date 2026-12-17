@@ -5,7 +5,7 @@
 
 ## 0. Case, idea, why, and for what
 
-**What this is.** A real university seminar paper (quantitative survey, n=1,360, two linked 1KA questionnaires, Nov–Dec 2019), rebuilt as a portfolio piece: real prior research with a real original analysis to check, not a modelled case.
+**What this is.** A real university seminar paper (quantitative survey, n=1,360, two linked 1KA questionnaires, Nov–Dec 2019) I co-authored with Aleksandra Aleinikova, rebuilt as a portfolio piece: real prior research — including my own earlier analysis — with a real original analysis to check, not a modelled case.
 
 **The idea.** Take the raw survey export, throw out the original Excel-formula analysis, and rebuild it as a reproducible Python pipeline — then use that rebuild to independently verify the paper's own published numbers, the way a data analyst would check a report before it goes out. Then extend into a few areas of the survey the original paper never analyzed, using the same kinds of tests (chi-square, correlation) the original paper used.
 
