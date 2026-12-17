@@ -5,7 +5,7 @@
 ## The business question
 A crypto exchange, fintech app, or investment platform deciding where to spend its marketing budget needs answers to three questions: which audience is actually worth targeting, where does that audience get its information, and which benefits or objections should the messaging lead with? This project answers all three from a 1,360-person consumer survey, cleaning and re-analyzing the original data in Python — including a data-quality check that caught and corrected an error in how the original study's own test was run.
 
-**On the source data:** the underlying survey is a 2019 university seminar paper I co-authored with Aleksandra Aleinikova (VŠE). This project revisits that research independently years later — rebuilding the analysis from raw data in Python, auditing the original study's own statistical tests (see finding 1), and extending it into previously unanalyzed survey sections — rather than presenting the original results as-is.
+**On the source data:** the underlying survey is a 2019 university seminar paper co-authored by this project's author and Aleksandra Aleinikova (VŠE). This project revisits that research independently years later — rebuilding the analysis from raw data in Python, auditing the original study's own statistical tests (see finding 1), and extending it into previously unanalyzed survey sections — rather than presenting the original results as-is.
 
 ## What the data says
 
