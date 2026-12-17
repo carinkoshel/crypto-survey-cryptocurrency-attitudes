@@ -22,7 +22,7 @@ Respondents could select any number of 11 sources. For H2, sources are split as 
 - **Media sources**: classical media (TV/radio/press), online news, online platforms, blogs, podcasts.
 
 ## Likert coding (H1 statements, dotaznik2)
-1 = Naprosto souhlasím (strongly agree) … 5 = Naprosto nesouhlasím (strongly disagree). A **lower** mean therefore means *more* agreement with social/media influence, not less — this project keeps the original paper's coding direction rather than reversing it, to stay comparable.
+1 = Naprosto souhlasím (strongly agree) … 5 = Naprosto nesouhlasím (strongly disagree). A **lower** mean therefore means *more* agreement with social/media influence, not less; this project keeps the original paper's coding direction rather than reversing it, to stay comparable.
 
 ## Hypotheses (as stated in the original paper)
 - **H1**: Generation Y's opinion on cryptocurrencies is more influenced by their social environment than Generation Z's (tested per-statement with a two-sample t-test, α = 0.05, one-sided).

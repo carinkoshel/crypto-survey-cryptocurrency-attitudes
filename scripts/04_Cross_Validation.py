@@ -5,7 +5,7 @@ Second-method cross-validation of H2-H5, independent of the primary test in
 Both of those files are loaded directly by path below (not via a plain `import`):
 their filenames start with digits, which Python doesn't allow as module names in an
 `import` statement, and "clean_and_analyze" / "extend_v2" were never real files in
-this repo — that mismatch previously made this script crash on every run (see
+this repo; that mismatch previously made this script crash on every run (see
 docs/CHANGELOG.md v16).
 """
 import sys

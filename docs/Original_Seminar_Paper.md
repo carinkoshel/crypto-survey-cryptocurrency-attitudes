@@ -1,8 +1,8 @@
 # Original seminar paper
 
-**Authors:** Carin Koshel (you) and Aleksandra Aleinikova — VŠE (Prague University of Economics and Business), seminar paper, 2019.
+**Authors:** Carin Koshel (you) and Aleksandra Aleinikova, VŠE (Prague University of Economics and Business), seminar paper, 2019.
 
-This is the original academic paper this project reproduces, cross-checks, and extends (see `README.md` and `README_Findings.md`). It is in Czech, the language it was written and submitted in. Converted automatically from the original `.docx` to Markdown for inclusion in this repository; some tables and formatting artifacts from that conversion may not be perfectly clean — the `.docx` remains the authoritative copy.
+This is the original academic paper this project reproduces, cross-checks, and extends (see `README.md` and `README_Findings.md`). It is in Czech, the language it was written and submitted in. Converted automatically from the original `.docx` to Markdown for inclusion in this repository; some tables and formatting artifacts from that conversion may not be perfectly clean; the `.docx` remains the authoritative copy.
 
 ---
 

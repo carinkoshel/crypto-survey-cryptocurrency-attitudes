@@ -1,5 +1,5 @@
 """
-ARCHIVED — earlier dashboard design, not part of the current pipeline.
+ARCHIVED: earlier dashboard design, not part of the current pipeline.
 
 This is the project's *previous* dashboard build script (7 charts, led with the
 k-means segmentation result) from before the v12 rescoping (see docs/CHANGELOG.md)
@@ -97,7 +97,7 @@ c7_svg, c7_h = hbar(c7_items, 4, color=TEAL, label_w=190)
 
 html = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Crypto Market Research — Dashboard</title>
+<title>Crypto Market Research: Dashboard</title>
 <style>
   body {{ font-family: -apple-system, Segoe UI, Roboto, sans-serif; max-width: 900px; margin: 40px auto; color:#1f2933; padding:0 20px; }}
   h1 {{ font-size: 22px; margin-bottom:4px; }}
@@ -110,7 +110,7 @@ html = f"""<!DOCTYPE html>
   .card .l {{ font-size:12px; color:#52606d; }}
 </style></head>
 <body>
-<h1>Crypto Adoption — Who to Target, Where, and With What Message</h1>
+<h1>Crypto Adoption: Who to Target, Where, and With What Message</h1>
 <p class="sub">Consumer research for a crypto platform's go-to-market strategy, derived from a 1,360-person survey (Nov&ndash;Dec 2019) · n=498 for asset/risk/benefit/segmentation questions (dotaznik1 respondents only)</p>
 
 <div class="cards">
@@ -122,31 +122,31 @@ html = f"""<!DOCTYPE html>
 
 <h2>1. The real target: an experience-and-income segment, not a generation</h2>
 {c6_svg}
-<div class="rec"><b>Recommendation:</b> k-means segmentation on risk appetite, experience and income (not age) finds a 167-person cluster &mdash; 70% Gen Y, higher income and experience &mdash; at 71% crypto-asset interest, against 16&ndash;27% elsewhere. Raw risk appetite alone is a poor predictor: the highest-risk-seeking cluster has the <i>lowest</i> interest, because it's also the least experienced and lowest-income group. Target by experience + income signals, not age bracket, when the data is available; use generation as the fallback proxy. Cross-checked with a second clustering method and a 500-resample bootstrap stability check (both in the technical notes).</div>
+<div class="rec"><b>Recommendation:</b> k-means segmentation on risk appetite, experience and income (not age) finds a 167-person cluster (70% Gen Y, higher income and experience) at 71% crypto-asset interest, against 16&ndash;27% elsewhere. Raw risk appetite alone is a poor predictor: the highest-risk-seeking cluster has the <i>lowest</i> interest, because it's also the least experienced and lowest-income group. Target by experience + income signals, not age bracket, when the data is available; use generation as the fallback proxy. Cross-checked with a second clustering method and a 500-resample bootstrap stability check (both in the technical notes).</div>
 
 <h2>2. Generation Y over Generation Z, as a usable proxy</h2>
 {c1_svg}
-<div class="rec"><b>Recommendation:</b> where you can't target by experience/income directly, 25&ndash;42-year-olds are still 1.6&times; as likely to be open to crypto as an asset as Gen Z (p=0.0002) &mdash; a solid fallback acquisition filter.</div>
+<div class="rec"><b>Recommendation:</b> where you can't target by experience/income directly, 25&ndash;42-year-olds are still 1.6&times; as likely to be open to crypto as an asset as Gen Z (p=0.0002): a solid fallback acquisition filter.</div>
 
-<h2>3. Experience compounds belief &mdash; design for both ends</h2>
+<h2>3. Experience compounds belief: design for both ends</h2>
 {c7_svg}
-<div class="rec"><b>Recommendation:</b> agreement that "crypto investment pays off" rises steadily with self-reported experience (r&sup2;=20.3% of variance explained, two independent correlation methods confirm it). This is an association, not proof experience <i>causes</i> the belief &mdash; it likely runs both ways. Either way: build onboarding content that builds experience for newcomers (the lowest-belief group), and retention/referral programs for the highest-experience users, who are already your strongest believers and best advocates.</div>
+<div class="rec"><b>Recommendation:</b> agreement that "crypto investment pays off" rises steadily with self-reported experience (r&sup2;=20.3% of variance explained, two independent correlation methods confirm it). This is an association, not proof experience <i>causes</i> the belief; it likely runs both ways. Either way: build onboarding content that builds experience for newcomers (the lowest-belief group), and retention/referral programs for the highest-experience users, who are already your strongest believers and best advocates.</div>
 
 <h2>4. Channel mix: where Generation Y gets its information</h2>
 {c2_svg}
-<div class="rec"><b>Recommendation:</b> social media and online platforms reach the widest audience, but word-of-mouth (colleagues, friends, discussion communities) statistically outweighs classical and online media as an influence on opinion (&chi;&sup2;=7.75, p=0.003) &mdash; referral programs and community-building deserve real budget, not just paid media, though the gap is modest (53% vs 47%), so don't abandon paid channels for it.</div>
+<div class="rec"><b>Recommendation:</b> social media and online platforms reach the widest audience, but word-of-mouth (colleagues, friends, discussion communities) statistically outweighs classical and online media as an influence on opinion (&chi;&sup2;=7.75, p=0.003): referral programs and community-building deserve real budget, not just paid media, though the gap is modest (53% vs 47%), so don't abandon paid channels for it.</div>
 
 <h2>5. Competitive set: what Generation Y is already considering</h2>
 {c3_svg}
-<div class="rec"><b>Recommendation:</b> Bitcoin (33.7%) already sits close to stocks (42.6%) in respondents' consideration set, ahead of gold and bonds &mdash; position crypto as a mainstream portfolio option, not a speculative curiosity.</div>
+<div class="rec"><b>Recommendation:</b> Bitcoin (33.7%) already sits close to stocks (42.6%) in respondents' consideration set, ahead of gold and bonds: position crypto as a mainstream portfolio option, not a speculative curiosity.</div>
 
 <h2>6. Messaging: lead with these benefits</h2>
 {c4_svg}
-<p class="sub">Relative importance (higher = more valued), shown as 5&minus;mean agreement on the original 1&ndash;5 scale &mdash; see docs/README_Findings.md &sect;3 for the raw scores; anonymity and inflation protection outrank speed and price growth.</p>
+<p class="sub">Relative importance (higher = more valued), shown as 5&minus;mean agreement on the original 1&ndash;5 scale; see docs/README_Findings.md &sect;3 for the raw scores; anonymity and inflation protection outrank speed and price growth.</p>
 
 <h2>7. Objection handling: address these concerns first</h2>
 {c5_svg}
-<p class="sub">Relative concern (higher = bigger objection), shown as 5&minus;mean agreement on the original 1&ndash;5 scale &mdash; see docs/README_Findings.md &sect;3 for the raw scores; exchange-rate volatility and regulatory risk outweigh hacking fears.</p>
+<p class="sub">Relative concern (higher = bigger objection), shown as 5&minus;mean agreement on the original 1&ndash;5 scale; see docs/README_Findings.md &sect;3 for the raw scores; exchange-rate volatility and regulatory risk outweigh hacking fears.</p>
 
 <p class="sub" style="margin-top:40px;">Source: README.md and docs/README_Findings.md document the full hypothesis tests, effect sizes and methodology behind each chart.</p>
 </body></html>

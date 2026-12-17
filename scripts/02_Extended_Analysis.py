@@ -36,7 +36,7 @@ BLOCKCHAIN_LABELS = ["Overuje puvod potravin (checks food origin today)", "Zajem
                       "Blockchain proti nelegalnimu obchodu (blockchain vs illegal trade)", "Preference zbozi s blockchain evidenci (prefers blockchain-tracked goods)",
                       "Evidence stavu auta (car-condition registry)", "Pouzil by pro drahy dar (would use for expensive gift)"]
 
-# Raw column layout (0-indexed, dotaznik1 only — these blocks are not in dotaznik2).
+# Raw column layout (0-indexed, dotaznik1 only; these blocks are not in dotaznik2).
 # Each constant marks where a consecutive run of columns starts; the run's length is
 # len(...LABELS) for the matching list above.
 COL_BIRTH_YEAR, COL_EXPERIENCE = 1, 14
@@ -60,7 +60,7 @@ BIRTH_YEAR_MIN, BIRTH_YEAR_MAX = 1930, 2007
 
 
 def generation(birth_year):
-    """Bucket a birth year into the original paper's three age groups — see the
+    """Bucket a birth year into the original paper's three age groups; see the
     identical function in 01_Clean_and_Analyze.py for the full explanation of the
     known birth-year-plausibility gap this reproduces on purpose."""
     if pd.isna(birth_year):

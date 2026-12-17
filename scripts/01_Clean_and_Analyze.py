@@ -1,11 +1,11 @@
 """
-Cryptocurrency Attitudes Survey — Social & Media Influence on Generation Y/Z
+Cryptocurrency Attitudes Survey: Social & Media Influence on Generation Y/Z
 Script  : clean_and_analyze.py
 Purpose : Rebuild the paper's published results directly from the raw
           questionnaire exports (dotaznik1, dotaznik2), independently of the
           ad-hoc Excel formulas used to write the original seminar paper.
 Input   : raw_data/dotaznik1.csv, raw_data/dotaznik2.csv
-          (raw 1KA exports; two header rows, data from row 3 — see
+          (raw 1KA exports; two header rows, data from row 3; see
           docs/Original_Seminar_Paper.md for the paper these reproduce)
 Output  : printed tables + results/*.csv
 Method  : pandas + scipy.stats (Welch/pooled t-test, chi-square)
@@ -29,7 +29,7 @@ MEDIA_SRC = {"Klasicka media", "Online zpravy", "Online platformy", "Blogy", "Po
 
 # Raw column layout (0-indexed, after the 2 header rows are skipped). Named here once so
 # every reader of this file sees the mapping in one place instead of a scattered "+i" offset
-# wherever a block is read — see the 1KA export's own header row for the question text.
+# wherever a block is read; see the 1KA export's own header row for the question text.
 COL_SEX, COL_BIRTH_YEAR, COL_EDUCATION = 0, 1, 2
 COL_REGION, COL_CITY_SIZE, COL_CHILDREN, COL_INCOME = 3, 4, 5, 6
 COL_EXPERIENCE = 14                 # Q9: self-reported crypto experience
@@ -46,8 +46,8 @@ H1_STATEMENTS = [
 # Data-quality check (see docs/AI_Augmented_Workflow_and_Validation.md section 5, finding 5):
 # generation() below has no plausibility guard, so a respondent with an impossible
 # birth_year (e.g. 2010, 9 years old at survey time) is still classified "Z" and enters
-# every Y-vs-Z test. The original paper's own published N (305) already includes this —
-# kept below unchanged, so the reproduction still matches it exactly — and a separate
+# every Y-vs-Z test. The original paper's own published N (305) already includes this,
+# kept below unchanged so the reproduction still matches it exactly, and a separate
 # robustness check (generation_strict + h1_robustness_check) quantifies the effect of
 # excluding those respondents instead of silently "fixing" the headline numbers.
 BIRTH_YEAR_MIN, BIRTH_YEAR_MAX = 1930, 2007
@@ -77,7 +77,7 @@ def generation(birth_year):
 def generation_strict(birth_year):
     """Same bucketing as generation(), but returns None for a birth year outside
     BIRTH_YEAR_MIN..BIRTH_YEAR_MAX instead of classifying it. Used only by the
-    robustness check (h1_robustness_check) — never for the headline reproduction,
+    robustness check (h1_robustness_check), never for the headline reproduction,
     which must match the original paper's own N exactly."""
     if pd.isna(birth_year):
         return None
@@ -138,7 +138,7 @@ def q10_source_table(combined):
 
 def h2_chi_square(table):
     """H2: chi-square goodness-of-fit test, social-environment vs. media response
-    counts (not percentage shares — that was the original paper's defect; see
+    counts (not percentage shares; that was the original paper's defect; see
     docs/AI_Augmented_Workflow_and_Validation.md section 4). One-sided, H2,1: social > media."""
     social = table[table["source"].isin(SOCIAL_ENV)]["responses"].sum()
     media = table[table["source"].isin(MEDIA_SRC)]["responses"].sum()
@@ -184,7 +184,7 @@ def h1_robustness_check(sheet="dotaznik2"):
     docs/AI_Augmented_Workflow_and_Validation.md: re-run H1 with generation_strict() instead
     of generation(), dropping respondents with an implausible birth year from the Y/Z
     groups, and report how much (if at all) the means move. Never used to replace the
-    headline h1_ttests() result — only to show the effect of the gap is negligible."""
+    headline h1_ttests() result, only to show the effect of the gap is negligible."""
     h1_strict = _load_h1_statements(sheet, generation_strict)
     results = {}
     for name in H1_STATEMENTS:
@@ -198,7 +198,7 @@ def h1_robustness_check(sheet="dotaznik2"):
 def h1_ttests(h1):
     """H1: per-statement Welch/pooled t-test (chosen by an F-test for equal variances),
     one-sided (H1,1: mean(Z) > mean(Y), i.e. Y is more influenced by its social
-    environment — lower disagreement score). Expects the output of load_h1()."""
+    environment, a lower disagreement score). Expects the output of load_h1()."""
     results = {}
     for name in H1_STATEMENTS:
         y = h1[h1["generation"] == "Y"][name].astype(float)
