@@ -24,6 +24,12 @@ Respondents could select any number of 11 sources. For H2, sources are split as 
 ## Likert coding (H1 statements, dotaznik2)
 1 = Naprosto souhlasím (strongly agree) … 5 = Naprosto nesouhlasím (strongly disagree). A **lower** mean therefore means *more* agreement with social/media influence, not less; this project keeps the original paper's coding direction rather than reversing it, to stay comparable.
 
+## Other answer scales (dotaznik1)
+- **Benefits** (what motivates people to invest in crypto): 1 = motivates a lot … 4 = does not motivate.
+- **Concerns and obstacles** (what puts people off): 1 = does not put me off … 4 = puts me off a lot.
+- **Beliefs and blockchain questions**: 1 = yes … 5 = no.
+- **Experience with crypto**: seven levels, treated as least to most. Their wording is not in the saved questionnaire.
+
 ## Hypotheses (as stated in the original paper)
 - **H1**: Generation Y's opinion on cryptocurrencies is more influenced by their social environment than Generation Z's (tested per-statement with a two-sample t-test, α = 0.05, one-sided).
 - **H2**: Generation Y gets more information about cryptocurrencies from its social environment than from media sources (tested in the original with a chi-square test; re-tested here against the share of options offered, 6 social and 5 media, and per respondent with a paired t-test, α = 0.05).
