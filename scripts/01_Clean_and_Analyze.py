@@ -1,6 +1,6 @@
 """
 Cryptocurrency Attitudes Survey: Social & Media Influence on Generation Y/Z
-Script  : clean_and_analyze.py
+Script  : 01_Clean_and_Analyze.py
 Purpose : Rebuild the paper's published results directly from the raw
           questionnaire exports (dotaznik1, dotaznik2), independently of the
           ad-hoc Excel formulas used to write the original seminar paper.
@@ -11,7 +11,6 @@ Output  : printed tables + results/*.csv
 Method  : pandas + scipy.stats (Welch/pooled t-test, chi-square)
 """
 import pandas as pd
-import numpy as np
 from scipy import stats
 import json, os
 

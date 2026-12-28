@@ -1,17 +1,11 @@
 
-# Internal Analyst Notes: Cryptocurrency Attitudes Survey
+# Technical findings: cryptocurrency attitudes survey
 
-(Technical working notes. The portfolio-facing project description for recruiters is `README.md`.)
+**Purpose** Full test statistics, sample sizes and limits behind the results in `README.md`.
 
-## 0. Case, idea, why, and for what
+## 0. Background
 
-**What this is.** A real university seminar paper (quantitative survey, n=1,360, two linked 1KA questionnaires, Nov–Dec 2019) co-authored by this project's author and a fellow VŠE student, rebuilt as a portfolio piece: real prior research, including the author's own earlier analysis, with a real original analysis to check, not a modelled case.
-
-**The idea.** Take the raw survey export, throw out the original Excel-formula analysis, and rebuild it as a reproducible Python pipeline, then use that rebuild to independently verify the paper's own published numbers, the way a data analyst would check a report before it goes out. Then extend into a few areas of the survey the original paper never analyzed, using the same kinds of tests (chi-square, correlation) the original paper used.
-
-**Why this project, specifically.** Survey data cleaning and basic hypothesis testing (t-test, chi-square, correlation), and, because the original analysis exists and can be checked, a real case of checking a prior analysis. That data-quality angle, plus translating the results into a business case, is the point of this project; it deliberately stays at the same statistical level as the original university paper rather than reaching for more advanced methods (see section 7 for what a further phase could add).
-
-**What it's for.** A portfolio piece demonstrating survey design, data cleaning, and core hypothesis-testing literacy, paired with business storytelling.
+The data comes from a 2019 university seminar paper (two linked 1KA questionnaires, n=1,360, November–December 2019) co-authored by this project's author and a fellow VŠE student. This project rebuilds the analysis from the raw export, checks the paper's own tests and extends them to survey sections the paper did not analyse. The methods stay at the level of the original paper: t-test, chi-square and correlation.
 
 ## 1. Data
 Raw 1KA exports, two questionnaires sharing a demographics + risk-attitude + info-sources block (1,360 respondents combined). dotaznik1 alone also carries investment-preference, risk/benefit, belief and blockchain-provenance blocks used in section 3. See `Terminology.md` for coding and `01_Clean_and_Analyze.py` / `02_Extended_Analysis.py` for the pipelines. The raw export is not in this repository (individual survey responses); the scripts expect it locally in `raw_data/`. Of the 1,360 respondents, 1,051 completed the whole questionnaire, so the valid N differs by question.
@@ -66,7 +60,7 @@ n=498: ρ=−0.45, **p<0.00001**. On this survey's 1=strongly agree…5=strongly
 - **Crypto-specific perceived benefits**, most→least important: anonymity (2.14) > hyperinflation protection (2.16) > censorship resistance (2.19) > fast price growth (2.20) > fast/cheap transactions (2.27) > volatility-for-speculation (2.50) > store of value (2.51).
 - **Crypto beliefs** (1=strongly agree…5=strongly disagree, by generation): strongest agreement with "independent of state power" (2.26) and "prevents confiscation" (2.26); strongest disagreement with "used mainly by criminals" (3.88; Gen Y disagrees more strongly, 4.11, than Gen Z, 3.65).
 - **Blockchain-for-provenance attitudes** (n=487): mild agreement across all 6 items (2.27–2.71), little generational difference.
-- **General-vs-crypto risk framing** (same 7 investment-risk factors, each respondent rated both): respondents rate the same risk factors somewhat higher when the question is about investing in general than when it's framed specifically about crypto (full per-item means in `results/v2_extension.json`). Described here only; not formally hypothesis-tested in this phase. See section 7 for why a repeated-measures design like this needs care.
+- **General-vs-crypto risk framing** (same 7 investment-risk factors, each respondent rated both): respondents rate the same risk factors somewhat higher when the question is about investing in general than when it's framed specifically about crypto (full per-item means in `results/v2_extension.json`). Described here only; not formally hypothesis-tested in this phase. A test would have to treat the seven ratings of one person as related, not independent.
 
 Full per-item tables: `02_Extended_Analysis.py` output (`results/v2_extension.json`).
 
@@ -84,7 +78,5 @@ dotaznik2 carries further unused blocks: morality/crime concern (4 items), envir
 ## 7. Proposed advanced extension (not implemented in this phase)
 A more advanced pass over this same data could add real value, but goes beyond the scope of this phase and isn't claimed as part of the core findings above:
 - **Effect sizes and confidence intervals** alongside every p-value, to separate "statistically significant" from "large enough to act on" more formally than the plain-language caveats in section 4.
-- **A second, independently-constructed test for each hypothesis** as a cross-check (e.g. Fisher's exact test alongside chi-square), and a multiple-comparisons correction (e.g. Bonferroni) across the full set of hypotheses tested.
+- **A multiple-comparisons correction** (e.g. Bonferroni) across the full set of hypotheses tested.
 - **A properly paired analysis of the general-vs-crypto risk-framing question** (section 3's last descriptive result): each respondent rated the same 7 factors twice, so a naive test would need to account for those ratings being correlated within a person rather than independent, a repeated-measures consideration worth doing carefully rather than skipping or doing quickly.
-- **A customer-segmentation model** (e.g. k-means clustering on income, experience and risk tolerance) to test whether a finer-grained target audience outperforms the generation-based split used in H3, with a stability check (e.g. bootstrap resampling) to confirm any clusters found aren't an artifact of this one sample.
-Prototype code for some of these ideas exists in `03_Segmentation.py`, `04_Cross_Validation.py` and `05_Segmentation_Crossval.py` as a proof of concept, but is not part of the core deliverable and isn't relied on in `README.md` or the dashboard.

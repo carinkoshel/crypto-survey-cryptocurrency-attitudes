@@ -2,15 +2,10 @@
 v2 extension: analysis of survey blocks collected but not used in the original paper.
 Reads dotaznik1 only (these blocks are not in dotaznik2).
 
-Two things can be run from the command line:
-  python 02_Extended_Analysis.py          -> the full v2 extension analysis (default)
-  python 02_Extended_Analysis.py h3fix    -> just the H3 pseudo-replication fix (see
-                                              h3_corrected() docstring)
+Run: python scripts/02_Extended_Analysis.py (from the project root)
 """
-import sys
 import json
 import pandas as pd
-import numpy as np
 from scipy import stats
 
 RAW_DIR = "raw_data"
@@ -153,30 +148,8 @@ def mean_block(df, prefix, labels, by_generation=False):
     return n, pd.DataFrame(rows).sort_values("mean")
 
 
-def h3_corrected():
-    """Fix for the pseudo-replication flaw found in version 7: collapse each respondent's
-    7 risk-factor ratings to one mean difference (general - crypto context) per person
-    before testing, instead of treating 498*7=3,486 correlated ratings as independent."""
-    df = load()
-    cols_g = [f"risk_general_{i}" for i in range(7)]
-    cols_c = [f"risk_crypto_ctx_{i}" for i in range(7)]
-    subp, npaired = valid(df, cols_g + cols_c)
-    per_resp_diff = subp[cols_g].mean(axis=1) - subp[cols_c].mean(axis=1)
-    t_stat, p = stats.ttest_1samp(per_resp_diff, 0)
-    d = per_resp_diff.mean() / per_resp_diff.std(ddof=1)
-    w_stat, p_w = stats.wilcoxon(per_resp_diff)
-    se = per_resp_diff.std(ddof=1) / (len(per_resp_diff) ** 0.5)
-    ci = (per_resp_diff.mean() - 1.96 * se, per_resp_diff.mean() + 1.96 * se)
-    return {
-        "n": int(npaired), "mean_diff": round(per_resp_diff.mean(), 4),
-        "ci_95": [round(ci[0], 4), round(ci[1], 4)],
-        "t": round(t_stat, 4), "p": round(p, 8), "cohens_d": round(d, 4),
-        "wilcoxon_W": round(w_stat, 2), "wilcoxon_p": round(p_w, 8),
-    }
-
-
 def run_main_analysis():
-    """Run every v2-extension result (asset preference, H4 z-test, risk-framing
+    """Run every v2-extension result (asset preference, H3 z-test, risk-framing
     comparison, crypto risks/benefits/beliefs, blockchain attitudes, the experience-vs-
     belief correlation, and the birth-year-guard robustness check) and write
     results/v2_extension.json. This is the script's default entry point."""
@@ -196,17 +169,17 @@ def run_main_analysis():
     print("\n% selecting at least one crypto asset, by generation:\n", by_gen)
     results["crypto_asset_pref_by_generation"] = by_gen.to_dict()
 
-    # H4: two-proportion z-test, Y vs Z, "selected at least one crypto asset"
+    # H3: two-proportion z-test, Y vs Z, "selected at least one crypto asset"
     y, z = sub[sub.generation == "Y"]["any_crypto"], sub[sub.generation == "Z"]["any_crypto"]
     p_pool = (y.sum() + z.sum()) / (len(y) + len(z))
     se = (p_pool * (1 - p_pool) * (1 / len(y) + 1 / len(z))) ** 0.5
     z_stat = (y.mean() - z.mean()) / se
-    p_h4 = 2 * (1 - stats.norm.cdf(abs(z_stat)))
-    print(f"\nH4 two-proportion z-test (crypto-asset preference, Y vs Z): "
-          f"Y {y.sum()}/{len(y)}={y.mean():.3f}, Z {z.sum()}/{len(z)}={z.mean():.3f}, z={z_stat:.3f}, p={p_h4:.6f}")
-    results["h4_crypto_asset_pref_ztest"] = {
+    p_h3 = 2 * (1 - stats.norm.cdf(abs(z_stat)))
+    print(f"\nH3 two-proportion z-test (crypto-asset preference, Y vs Z): "
+          f"Y {y.sum()}/{len(y)}={y.mean():.3f}, Z {z.sum()}/{len(z)}={z.mean():.3f}, z={z_stat:.3f}, p={p_h3:.6f}")
+    results["h3_crypto_asset_pref_ztest"] = {
         "n_y": int(len(y)), "n_z": int(len(z)), "share_y": round(y.mean(), 4), "share_z": round(z.mean(), 4),
-        "z": round(z_stat, 4), "p_two_sided": round(p_h4, 6),
+        "z": round(z_stat, 4), "p_two_sided": round(p_h3, 6),
     }
 
     n3, t3 = mean_block(df, "risk_general", RISK_LABELS)
@@ -216,16 +189,6 @@ def run_main_analysis():
     merged["diff"] = (merged["mean_crypto_ctx"] - merged["mean_general"]).round(2)
     print(merged.sort_values("diff").to_string(index=False))
     results["risk_general_vs_crypto_context"] = merged.to_dict("records")
-
-    # paired t-test: does the importance rating of each risk factor shift between contexts?
-    cols_g = [f"risk_general_{i}" for i in range(7)]
-    cols_c = [f"risk_crypto_ctx_{i}" for i in range(7)]
-    subp, npaired = valid(df, cols_g + cols_c)
-    g_all = subp[cols_g].values.flatten().astype(float)
-    c_all = subp[cols_c].values.flatten().astype(float)
-    tstat, p = stats.ttest_rel(g_all, c_all)
-    print(f"\nPaired t-test (all 7 factors pooled, general vs crypto-specific context), n_respondents={npaired}: t={tstat:.3f}, p={p:.5f}")
-    results["risk_context_paired_ttest"] = {"n_respondents": int(npaired), "t": round(tstat, 4), "p": round(p, 6)}
 
     n5, t5 = mean_block(df, "crisk", CRYPTO_RISK_LABELS)
     print(f"\n=== Crypto-specific perceived risks, ranked by mean importance (n={n5}) ===")
@@ -277,7 +240,4 @@ def run_main_analysis():
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "h3fix":
-        print(json.dumps(h3_corrected(), indent=2))
-    else:
-        run_main_analysis()
+    run_main_analysis()
