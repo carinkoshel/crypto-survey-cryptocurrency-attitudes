@@ -28,7 +28,7 @@ Respondents could select any number of 11 sources. For H2, sources are split as 
 - **Benefits** (what motivates people to invest in crypto): 1 = motivates a lot … 4 = does not motivate.
 - **Concerns and obstacles** (what puts people off): 1 = does not put me off … 4 = puts me off a lot.
 - **Beliefs and blockchain questions**: 1 = yes … 5 = no.
-- **Experience with crypto**: seven levels, treated as least to most. Their wording is not in the saved questionnaire.
+- **Experience with crypto**: seven levels, read as 1 = least … 7 = most. Their wording was not saved; other answers support the direction, but not the exact order of levels 1–4 (see `Technical_Findings.md`, H4).
 
 ## Hypotheses (as stated in the original paper)
 - **H1**: Generation Y's opinion on cryptocurrencies is more influenced by their social environment than Generation Z's (tested per-statement with a two-sample t-test, α = 0.05, one-sided).

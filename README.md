@@ -11,7 +11,7 @@
 1. **Generation Y was more open to crypto than Generation Z.** Asked where they would most likely invest a million crowns, 45.6% of Generation Y (n=237) picked a cryptocurrency, against 29.2% of Generation Z (n=243). The difference is statistically clear (χ²=13.7, p<0.001).
 2. **Neither social contacts nor media clearly lead as an information source.** Among Generation Y (n=545), the average social option was picked by 34.8% and the average media option by 37.0% (paired t-test, p=0.06). The original study reached the same conclusion with a wrong calculation, which is corrected here.
 3. **Bitcoin was already compared with ordinary investments.** 33.7% picked it (n=498). Buildings (50.0%), land (47.0%) and stocks (42.6%) rank higher; gold (26.3%), bank funds (20.5%) and bonds (17.3%) rank lower.
-4. **Experience and the belief that crypto pays off go together** (Spearman's ρ=−0.45, p<0.001, n=498; 1 means strongly agree, so a negative value means agreement rises with experience). This does not show which one leads to the other.
+4. **Experience and the belief that crypto pays off go together** (Spearman's ρ=−0.45, p<0.001, n=498; 1 means strongly agree, so a negative value means agreement rises with experience). 79.8% of people on the three highest of seven experience levels agree, against 39.4% on the lower four. This does not show which one leads to the other.
 5. **Anonymity and protection against inflation rate highest among the benefits,** at 2.86 and 2.84 (n=498). The top four are only 0.06 apart, so the order is not firm.
 6. **System collapse and loss of trust put people off most,** at 2.91 and 2.76 (n=498). Exchange-rate swings put them off least, at 2.41.
 
@@ -43,7 +43,7 @@ Findings 5 and 6 are rankings without a statistical test. Both use a scale from 
 - **Not a random sample:** people chose to take part online. Comparisons between groups are safer than the percentages themselves.
 - **Different sample sizes:** 1,051 of the 1,360 people finished the questionnaire, and some question blocks were shown to only one half. The number of answers is given with each finding.
 - **Older respondents:** the group aged 43 and over is too small to draw a conclusion from.
-- **Experience scale:** people chose one of seven levels of experience, but the wording of the levels is not in the saved questionnaire. Finding 4 treats a higher level as more experience.
+- **Experience scale:** people chose one of seven levels of experience, but the wording of the levels was not saved. The answers support reading a higher level as more experience: 36.6% on the three highest levels pay online with crypto, against 3.9% on the lower four. The order within the lower four is not confirmed.
 - **Associations, not causes.**
 
 ## How it was made

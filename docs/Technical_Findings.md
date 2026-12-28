@@ -50,7 +50,9 @@ Y: 108/237 = 45.6%; Z: 71/243 = 29.2%. χ²=13.72, **p=0.00021**. **H3 supported
 
 **H4**: Self-reported cryptocurrency experience is associated with the belief that investing in cryptocurrency pays off.
 H4,0: ρ=0. H4,1: ρ≠0, Spearman rank correlation, α=0.05.
-n=498: ρ=−0.45, **p<0.00001**. On this survey's 1=strongly agree…5=strongly disagree coding, a negative correlation means agreement with "it pays off" rises as experience rises. **H4 supported.** The seven experience levels are treated as ordered from least to most; their wording is not in the saved questionnaire.
+n=498: ρ=−0.45, **p<0.00001**. On this survey's 1=strongly agree…5=strongly disagree coding, a negative correlation means agreement with "it pays off" rises as experience rises. **H4 supported.**
+
+**What the experience scale rests on.** The wording of the seven levels was not saved, so their direction was checked against other answers. Levels 5–7 are clearly the experienced end: 79.8% picked crypto as an investment, against 17.6% on levels 1–4 (dotaznik1, n=498), and 36.6% pay online with crypto, against 3.9% (dotaznik2, n=606). The order within levels 1–4 is not confirmed, because level 4 answers more like levels 1 and 2 than level 3. H4 does not depend on it: 79.8% on levels 5–7 agree that crypto pays off, against 39.4% on levels 1–4. Table: end of the `Tests` sheet.
 
 **Correlation, not causation**: this is an association, not evidence that gaining experience *causes* the belief. Reverse causation is at least as plausible; people who already believe crypto investment pays off are more likely to seek out experience with it. `README.md`'s business framing describes this as "experience and belief go together," not as experience "driving" belief.
 
