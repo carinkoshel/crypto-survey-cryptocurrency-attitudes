@@ -61,13 +61,13 @@ The analysis is based on a 2019 survey of 1,360 respondents and was carried out 
 - **Experience scale:** the wording of the seven levels is not available. Respondents on levels 5 to 7 pay online with crypto far more often (36.6% compared with 3.9%), which supports the split. The order of the lower four levels is not confirmed.
 - **Remaining difference among experienced respondents:** in this group, Generation Y still chooses crypto more often than Generation Z (84.5% compared with 67.3%), but only 49 respondents belong to Generation Z.
 - **Hypotheses added after data collection:** H3 and H4 were added when the answers were already known, so they should be tested on new data. Both remain supported under a stricter threshold for four hypotheses (p below 0.0125).
-- **Not analysed:** several sections of the second questionnaire, such as morality, environment and the role of the state.
+- **Scope:** the project focuses on choosing a target audience. Other sections of the second questionnaire, such as morality, environment and the role of the state, were not analysed.
 
 ## Data and method
 
 The data comes from a 2019 seminar paper co-authored by this project's author and a fellow VŠE student. Following the principle of data minimisation, only totals and averages are published, not individual answers, so the counts in the workbook are fixed values. The paper is not included, to protect the co-author. Shares and most tests are live formulas.
 
-The methods are a t-test, a chi-square test and a correlation, consistent with the level of the original study. Confidence intervals reflect sampling variation only, not how respondents were recruited. For equal experience, the interval treats the share of experienced respondents as fixed. A second formula on the `Tests` sheet includes the uncertainty of that share, and the interval stays at about -5 to 10 points.
+The tests match the type of data: a t-test for averages, a chi-square test for shares and a correlation for ranked answers. Confidence intervals reflect sampling variation only, not how respondents were recruited. For equal experience, the interval treats the share of experienced respondents as fixed. A second formula on the `Tests` sheet includes the uncertainty of that share, and the interval stays at about -5 to 10 points.
 
 ## Validation
 
