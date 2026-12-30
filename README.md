@@ -65,7 +65,7 @@ The analysis is based on a 2019 survey of 1,360 respondents and was carried out 
 
 ## Data and method
 
-The data comes from a 2019 seminar paper co-authored by this project's author and a fellow VŠE student. Individual answers and the paper are not included, to protect the respondents and the co-author, so the counts in the workbook are fixed values. Shares and most tests are live formulas.
+The data comes from a 2019 seminar paper co-authored by this project's author and a fellow VŠE student. Following the principle of data minimisation, only totals and averages are published, not individual answers, so the counts in the workbook are fixed values. The paper is not included, to protect the co-author. Shares and most tests are live formulas.
 
 The methods are a t-test, a chi-square test and a correlation, consistent with the level of the original study. Confidence intervals reflect sampling variation only, not how respondents were recruited. For equal experience, the interval treats the share of experienced respondents as fixed. Two further calculations on the `Tests` sheet include the uncertainty of that share, and the interval stays at about -5 to 10 points.
 
