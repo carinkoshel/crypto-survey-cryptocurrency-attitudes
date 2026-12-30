@@ -1,61 +1,53 @@
 # Who Should a Crypto Platform Target First? A Survey Analysis
 
-**A 2019 survey of 1,360 people, re-analysed as a business question: which audience to test first, where it gets its information, and which benefits and concerns to address.**
+**A 2019 survey of 1,360 people, re-analysed in Excel as a business question.** The original study tested two hypotheses. This project checked them, corrected one calculation, and added two hypotheses and five topics the study did not analyse.
 
-![Dashboard: main figures and the first findings](dashboard/images/dashboard_overview.png)
+![Excel dashboard: the answer, four hypotheses and what to do](images/dashboard.png)
 
-**Start here:** the answer below, the [Excel workbook](analysis/Crypto_Survey_Analysis.xlsx) with all results and tests, or the [dashboard](dashboard/Dashboard_Demo.html) (download the file and open it in a browser).
+**Start here:** open [`Crypto_Survey_Analysis.xlsx`](Crypto_Survey_Analysis.xlsx). The first sheet is the dashboard above. The sheets behind it hold all tables, tests, checks and the method.
 
 ## The answer
 
-1. **Generation Y was more open to crypto than Generation Z.** Asked where they would most likely invest a million crowns, 45.6% of Generation Y (n=237) picked a cryptocurrency, against 29.2% of Generation Z (n=243). The difference is statistically clear (χ²=13.7, p<0.001).
-2. **Neither social contacts nor media clearly lead as an information source.** Among Generation Y (n=545), the average social option was picked by 34.8% and the average media option by 37.0% (paired t-test, p=0.06). The original study reached the same conclusion with a wrong calculation, which is corrected here.
-3. **Bitcoin was already compared with ordinary investments.** 33.7% picked it (n=498). Buildings (50.0%), land (47.0%) and stocks (42.6%) rank higher; gold (26.3%), bank funds (20.5%) and bonds (17.3%) rank lower.
-4. **Experience and the belief that crypto pays off go together** (Spearman's ρ=−0.45, p<0.001, n=498; 1 means strongly agree, so a negative value means agreement rises with experience). 79.8% of people on the three highest of seven experience levels agree, against 39.4% on the lower four. This does not show which one leads to the other.
-5. **Anonymity and protection against inflation rate highest among the benefits,** at 2.86 and 2.84 (n=498). The top four are only 0.06 apart, so the order is not firm.
-6. **System collapse and loss of trust put people off most,** at 2.91 and 2.76 (n=498). Exchange-rate swings put them off least, at 2.41.
+**Do not choose the audience by age. To win new people, start with clear information and safety.**
 
-Findings 5 and 6 are rankings without a statistical test. Both use a scale from 1 to 4, where 4 means "motivates a lot" or "puts me off a lot".
+| Hypothesis | From | Result | Main number |
+|---|---|---|---|
+| **H1.** Other people influence Generation Y more than Generation Z | Original study | Not confirmed | None of 4 statements differs clearly (p>0.05) |
+| **H2.** Generation Y learns about crypto more from people than from media | Original study | Not confirmed; the original calculation was wrong and is corrected here | Average source ticked by 34.8% (people) and 37.0% (media), p=0.06 |
+| **H3.** Generation Y picks crypto more often than Generation Z | Added | Confirmed, but experience explains most of the gap | 45.6% against 29.2%, p<0.001 |
+| **H4.** Experienced people agree more often that crypto pays off | Added | Confirmed | 79.8% against 39.4%, p<0.001 |
 
-**Recommendation:** test Generation Y first, with a message that places crypto next to traditional investments and explains early how safe and lasting the system is. Repeat the key questions with current data before setting a budget.
+- **Behind H3:** more of Generation Y is experienced with crypto (43.5% against 20.2%). With equal experience in both generations, the gap falls from 16 to 3 points.
+- **What holds the less experienced back:** little information puts off 79.1% of them, against 39.3% of the experienced. Fear of a system collapse puts off 79.4%, against 46.0%. Other points are close behind, so the order is not firm.
+- **Also added, on the `Results` sheet:** where people would invest (Bitcoin is fourth with 33.7%, behind buildings, land and stocks), what makes crypto attractive, beliefs about crypto, and blockchain for proving the origin of goods.
 
-## Recommended actions
+"Experienced" means levels 5 to 7 on a scale of 7.
 
-| # | Action | Evidence | Measure of success | Priority |
-|---|---|---|---|---|
-| 1 | Repeat the key questions with current respondents | The answers are from 2019 | The gap between generations is confirmed or not | High |
-| 2 | Test Generation Y as the first audience | 45.6% against 29.2% (p<0.001) | Cost per new user, Y against Z | High |
-| 3 | Test a message that compares crypto with traditional investments | Bitcoin ranks between stocks and gold | Click-through rate by message | Medium |
-| 4 | Give newcomers and experienced users different content | Belief rises with experience (ρ=−0.45) | Activation rate of new users | Medium |
-| 5 | Test referrals on a small scale before giving them a budget | Colleagues are a common source (46.1%), but social sources do not lead | Cost per new user, referral against paid channels | Low |
+## What to do
 
-## Data checked before it was trusted
-
-- **The original figures were reproduced first.** Respondent counts, demographics and all 11 information sources match the paper exactly.
-- **An error in the original study was found.** One test used rounded percentages instead of answer counts. It also ignored that people could tick 6 social but only 5 media options. After correction, the conclusion stays the same.
-- **Implausible birth years were measured, not hidden.** Four respondents gave 2010 as their birth year. Leaving out implausible years changes the Generation Z result from 29.2% to 28.9%.
-- **A reversed scale was found and corrected.** An earlier version of this project ranked the concerns upside down. The questionnaire showed that 4, not 1, means the strongest concern.
-- **The main numbers were calculated twice:** in Excel and, before that, in Python. The `Checks` sheet compares 78 numbers with the paper or the Python results, and all match.
+| # | Action | Measure of success |
+|---|---|---|
+| 1 | Do not choose the audience by age; ask about crypto experience instead | Cost per new user, by experience and by age |
+| 2 | To win new people, start with plain information, then explain how safe the system is | Share of new users who become active |
+| 3 | Before setting a budget, repeat the key questions and note where each person came from | The gap by experience is confirmed or not |
 
 ## Limits
 
-- **Age of the data:** the answers are from November and December 2019. The project shows a method and past attitudes, not the market today.
-- **Not a random sample:** people chose to take part online. Comparisons between groups are safer than the percentages themselves.
-- **Different sample sizes:** 1,051 of the 1,360 people finished the questionnaire, and some question blocks were shown to only one half. The number of answers is given with each finding.
-- **Older respondents:** the group aged 43 and over is too small to draw a conclusion from.
-- **Experience scale:** people chose one of seven levels of experience, but the wording of the levels was not saved. The answers support reading a higher level as more experience: 36.6% on the three highest levels pay online with crypto, against 3.9% on the lower four. The order within the lower four is not confirmed.
-- **Associations, not causes.**
+- **Age of the data:** the answers are from November and December 2019. They show past attitudes, not the market today.
+- **Who was invited:** the survey was shared in about 20 student groups and 3 crypto groups on Facebook, and the data does not show who came from which. The shares are not market figures, and part of the gaps between groups may come from who was invited.
+- **Different numbers of people:** 1,049 of the 1,360 finished, and some questions were in only one half of the survey. H4 and the concerns rest on 498 people, H3 on the 480 of them who belong to Generation Y or Z. Every table states its own number.
+- **Experience scale:** the wording of the seven levels was not saved. People on levels 5 to 7 pay online with crypto far more often (36.6% against 3.9%), which supports the split. The order of the lower four levels is not confirmed.
+- **Links, not causes:** experience and interest go together. The survey does not show which comes first.
+- **Not analysed:** several blocks of the second questionnaire, such as morality, environment and the role of the state.
 
-## How it was made
+## Data and method
 
-The data comes from a 2019 seminar paper co-authored by this project's author and a fellow VŠE student. The analyst set the questions, scope and wording rules and reviewed the results, using an AI assistant for the workbook formulas and documentation drafts. Details: [`docs/AI_Augmented_Workflow_and_Validation.md`](docs/AI_Augmented_Workflow_and_Validation.md).
+The data comes from a 2019 seminar paper co-authored by this project's author and a fellow VŠE student. Individual answers and the paper are not included, to protect the respondents and the co-author, so the counts in the workbook are fixed values. Shares and most tests are live formulas.
 
-## What is in this folder
+The tests are a t-test, a chi-square test and a correlation, the level of the original study.
 
-| Folder | Contents |
-|---|---|
-| `analysis` | `Crypto_Survey_Analysis.xlsx`: summary with charts, results, tests, checks and method |
-| `dashboard` | `Dashboard_Demo.html`: the main results as six charts |
-| `docs` | `Technical_Findings.md` (full test results), `AI_Augmented_Workflow_and_Validation.md`, `Terminology.md`, `CHANGELOG.md` |
+## How the results were checked
 
-The individual answers and the original paper are not included, to protect the respondents and the co-author. The counts and averages in the workbook are therefore values taken from the full version. Shares, expected counts and chi-square tests are live formulas, and the `Method` sheet lists the formula behind each step.
+- **Numbers:** 25 match the original study and 62 match a separate calculation in Python (`Checks` sheet).
+- **Answers:** no duplicate rows and no invalid codes. Without 34 careless respondents, or without implausible birth years, H3 and H4 lead to the same conclusions.
+- **Mistakes found and corrected:** the H2 calculation in the original study, one answer scale read upside down in an earlier version, and an early recommendation to target Generation Y, dropped once crypto experience was taken into account.
