@@ -1,53 +1,76 @@
 # Who Should a Crypto Platform Target First? A Survey Analysis
 
-**A 2019 survey of 1,360 people, re-analysed in Excel as a business question.** The original study tested two hypotheses. This project checked them, corrected one calculation, and added two hypotheses and five topics the study did not analyse.
+> **Recommendation: do not segment the audience by age. To attract new users, prioritise clear information and safety.**
 
-![Excel dashboard: the answer, four hypotheses and what to do](images/dashboard.png)
+A crypto platform might expect Generation Y to be the better audience. The survey shows why age alone is not a sufficient basis:
 
-**Start here:** open [`Crypto_Survey_Analysis.xlsx`](Crypto_Survey_Analysis.xlsx). The first sheet is the dashboard above. The sheets behind it hold all tables, tests, checks and the method.
+- **The generation gap is mostly an experience gap.** 46% of Generation Y would choose crypto as an investment, compared with 29% of Generation Z. With equal experience, the gap narrows from **16 to 3 points**.
+- **Experienced respondents view crypto more positively.** **80%** consider it a worthwhile investment, compared with **39%** of less experienced respondents.
+- **Lack of information is a key barrier.** It is a barrier for **79%** of less experienced respondents.
 
-## The answer
+These are associations and do not prove that experience is the cause.
 
-**Do not choose the audience by age. To win new people, start with clear information and safety.**
+The analysis is based on a 2019 survey of 1,360 respondents and was carried out in Excel. The original study tested two hypotheses. This project verified them, corrected one calculation, and added two hypotheses and five topics.
 
-| Hypothesis | From | Result | Main number |
-|---|---|---|---|
-| **H1.** Other people influence Generation Y more than Generation Z | Original study | Not confirmed | None of 4 statements differs clearly (p>0.05) |
-| **H2.** Generation Y learns about crypto more from people than from media | Original study | Not confirmed; the original calculation was wrong and is corrected here | Average source ticked by 34.8% (people) and 37.0% (media), p=0.06 |
-| **H3.** Generation Y picks crypto more often than Generation Z | Added | Confirmed, but experience explains most of the gap | 45.6% against 29.2%, p<0.001 |
-| **H4.** Experienced people agree more often that crypto pays off | Added | Confirmed | 79.8% against 39.4%, p<0.001 |
+![Excel dashboard: recommendation, key findings, hypotheses, actions and limitations](images/dashboard.png)
 
-- **Behind H3:** more of Generation Y is experienced with crypto (43.5% against 20.2%). With equal experience in both generations, the gap falls from 16 to 3 points.
-- **What holds the less experienced back:** little information puts off 79.1% of them, against 39.3% of the experienced. Fear of a system collapse puts off 79.4%, against 46.0%. Other points are close behind, so the order is not firm.
-- **Also added, on the `Results` sheet:** where people would invest (Bitcoin is fourth with 33.7%, behind buildings, land and stocks), what makes crypto attractive, beliefs about crypto, and blockchain for proving the origin of goods.
+**Start here:** open [`Crypto_Survey_Analysis.xlsx`](Crypto_Survey_Analysis.xlsx). The first sheet is the dashboard above. The other sheets contain all tables, tests, checks and the method.
 
-"Experienced" means levels 5 to 7 on a scale of 7.
+## Results
 
-## What to do
+| Hypothesis | Source | Result | Comparison | Difference (95% CI) | p-value |
+|---|---|---|---|---|---|
+| **H1.** Generation Y is more influenced by other people than Generation Z | Original | **Not supported** | Average answers to 4 statements | Not significant; at most 0.15 on a scale of 1 to 5 | above 0.05 for all 4 |
+| **H2.** Generation Y uses social sources more than media to learn about crypto | Original | **Not supported**; an error in the original calculation is corrected here | Media 37.0%, social 34.8% | **2 points** (0 to 5) | 0.06 |
+| **H3.** Generation Y chooses crypto as an investment more often than Generation Z | Added | **Supported**, but experience accounts for most of the gap | Y 45.6%, Z 29.2% | **16 points** (8 to 25) | below 0.001 |
+| **H4.** Experienced respondents consider crypto worthwhile more often | Added | **Supported** | Experienced 79.8%, less experienced 39.4% | **40 points** (32 to 48) | below 0.001 |
 
-| # | Action | Measure of success |
-|---|---|---|
-| 1 | Do not choose the audience by age; ask about crypto experience instead | Cost per new user, by experience and by age |
-| 2 | To win new people, start with plain information, then explain how safe the system is | Share of new users who become active |
-| 3 | Before setting a budget, repeat the key questions and note where each person came from | The gap by experience is confirmed or not |
+**Definitions**
 
-## Limits
+- **Points** are percentage points, calculated before rounding.
+- **95% CI** is the 95% confidence interval: the values of the difference compatible with the data at the 95% confidence level.
+- **Experienced** means levels 5 to 7 on a 7-point scale.
+- **Worthwhile** in H4 means answer 1 or 2 on a scale from 1 = yes to 5 = no.
+- **Not supported** means that no significant difference in the expected direction was found, not that the groups are equal.
 
-- **Age of the data:** the answers are from November and December 2019. They show past attitudes, not the market today.
-- **Who was invited:** the survey was shared in about 20 student groups and 3 crypto groups on Facebook, and the data does not show who came from which. The shares are not market figures, and part of the gaps between groups may come from who was invited.
-- **Different numbers of people:** 1,049 of the 1,360 finished, and some questions were in only one half of the survey. H4 and the concerns rest on 498 people, H3 on the 480 of them who belong to Generation Y or Z. Every table states its own number.
-- **Experience scale:** the wording of the seven levels was not saved. People on levels 5 to 7 pay online with crypto far more often (36.6% against 3.9%), which supports the split. The order of the lower four levels is not confirmed.
-- **Links, not causes:** experience and interest go together. The survey does not show which comes first.
-- **Not analysed:** several blocks of the second questionnaire, such as morality, environment and the role of the state.
+### Details
+
+- **Experience is more relevant than age (H3).** 43.5% of Generation Y is experienced with crypto, compared with 20.2% of Generation Z. With equal experience, the remaining gap is 3 points. Its approximate confidence interval is -5 to 10, so the data is compatible with no gap.
+- **Barriers for less experienced respondents.** Lack of information is a barrier for 79.1% of them, compared with 39.3% of experienced respondents. Concern about a system collapse affects 79.4%, compared with 46.0%. Market instability is equally common, but a platform cannot control it.
+- **Additional topics on the `Results` sheet:** investment preferences (Bitcoin ranks fourth with 33.7%, behind buildings, land and stocks), benefits, concerns, opinions about crypto, and blockchain for verifying product origin.
+
+## Recommendations
+
+| # | Action | Rationale | First step | Success measure |
+|---|---|---|---|---|
+| 1 | **Segment the audience by crypto experience**, not by age | With equal experience, the generation gap narrows from 16 to 3 points | Add one question about crypto experience to the registration form | Acquisition cost by experience and age |
+| 2 | **Lead with clear information**, then address safety | Lack of information is a barrier for 79% of less experienced respondents, as is concern about a system collapse | Publish a short beginner guide covering how crypto works, its risks and how funds are protected | Share of new users who become active |
+| 3 | **Validate the findings before allocating a budget** | The data is from 2019, and the survey was also distributed in crypto groups | Run a short survey that records how each respondent was recruited | Experience gap confirmed in new data |
+
+## Limitations
+
+**Main limitations**
+
+- **Association, not causation:** experience and interest in crypto are associated. The survey does not show which came first, or that experience causes the generation gap.
+- **Recruitment:** the survey was distributed in about 20 student groups and 3 crypto groups on Facebook, and the data does not show which group each respondent came from. The results are not representative of the market, and recruitment may explain part of the gaps between groups.
+- **Age of the data:** the answers were collected in November and December 2019. They reflect past attitudes, not the current market.
+
+**Further limitations**
+
+- **Different sample sizes:** 1,049 of the 1,360 respondents completed the questionnaire, and some questions appeared in only one version of it. H4 and the barriers are based on 498 respondents, and H3 on the 480 of them who belong to Generation Y or Z. Each table states its own sample size.
+- **Experience scale:** the wording of the seven levels is not available. Respondents on levels 5 to 7 pay online with crypto far more often (36.6% compared with 3.9%), which supports the split. The order of the lower four levels is not confirmed.
+- **Remaining difference among experienced respondents:** in this group, Generation Y still chooses crypto more often than Generation Z (84.5% compared with 67.3%), but only 49 respondents belong to Generation Z.
+- **Hypotheses added after data collection:** H3 and H4 were added when the answers were already known, so they should be tested on new data. Both remain supported under a stricter threshold for four hypotheses (p below 0.0125).
+- **Not analysed:** several sections of the second questionnaire, such as morality, environment and the role of the state.
 
 ## Data and method
 
 The data comes from a 2019 seminar paper co-authored by this project's author and a fellow VŠE student. Individual answers and the paper are not included, to protect the respondents and the co-author, so the counts in the workbook are fixed values. Shares and most tests are live formulas.
 
-The tests are a t-test, a chi-square test and a correlation, the level of the original study.
+The methods are a t-test, a chi-square test and a correlation, consistent with the level of the original study. Confidence intervals reflect sampling variation only, not how respondents were recruited. For equal experience, the interval treats the share of experienced respondents as fixed. Two further calculations on the `Tests` sheet include the uncertainty of that share, and the interval stays at about -5 to 10 points.
 
-## How the results were checked
+## Validation
 
-- **Numbers:** 25 match the original study and 62 match a separate calculation in Python (`Checks` sheet).
-- **Answers:** no duplicate rows and no invalid codes. Without 34 careless respondents, or without implausible birth years, H3 and H4 lead to the same conclusions.
-- **Mistakes found and corrected:** the H2 calculation in the original study, one answer scale read upside down in an earlier version, and an early recommendation to target Generation Y, dropped once crypto experience was taken into account.
+- **Calculations:** 25 values match the original study and 72 match an independent calculation in Python (`Checks` sheet).
+- **Data quality:** there are no duplicate rows or invalid codes. H3 and H4 lead to the same conclusions without the 34 respondents who gave uniform answers in several sections, and without implausible birth years.
+- **Corrections made:** the H2 calculation in the original study, one answer scale that an earlier version interpreted in the wrong direction, and an early recommendation to target Generation Y, withdrawn once crypto experience was taken into account.
