@@ -67,10 +67,10 @@ The analysis is based on a 2019 survey of 1,360 respondents and was carried out 
 
 The data comes from a 2019 seminar paper co-authored by this project's author and a fellow VŠE student. Following the principle of data minimisation, only totals and averages are published, not individual answers, so the counts in the workbook are fixed values. The paper is not included, to protect the co-author. Shares and most tests are live formulas.
 
-The methods are a t-test, a chi-square test and a correlation, consistent with the level of the original study. Confidence intervals reflect sampling variation only, not how respondents were recruited. For equal experience, the interval treats the share of experienced respondents as fixed. Two further calculations on the `Tests` sheet include the uncertainty of that share, and the interval stays at about -5 to 10 points.
+The methods are a t-test, a chi-square test and a correlation, consistent with the level of the original study. Confidence intervals reflect sampling variation only, not how respondents were recruited. For equal experience, the interval treats the share of experienced respondents as fixed. A second formula on the `Tests` sheet includes the uncertainty of that share, and the interval stays at about -5 to 10 points.
 
 ## Validation
 
-- **Calculations:** 25 values match the original study and 72 match an independent calculation in Python (`Checks` sheet).
+- **Calculations:** 25 values match the original study and 72 match an independent recalculation outside Excel (`Checks` sheet).
 - **Data quality:** there are no duplicate rows or invalid codes. H3 and H4 lead to the same conclusions without the 34 respondents who gave uniform answers in several sections, and without implausible birth years.
 - **Corrections made:** the H2 calculation in the original study, one answer scale that an earlier version interpreted in the wrong direction, and an early recommendation to target Generation Y, withdrawn once crypto experience was taken into account.
